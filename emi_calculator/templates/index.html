@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMI Calculator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>EMI Calculator</h1>
+            <p>Calculate your Equated Monthly Installment and see the amortization schedule.</p>
+        </header>
+
+        <main>
+            <div class="calculator-card">
+                <form id="emiForm">
+                    <div class="form-group">
+                        <label for="principal">Loan Amount (₹)</label>
+                        <input type="number" id="principal" name="principal" placeholder="e.g. 100000" required min="1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rate">Interest Rate (% per annum)</label>
+                        <input type="number" id="rate" name="rate" placeholder="e.g. 10.5" required step="0.01" min="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tenure">Tenure</label>
+                        <div class="input-group">
+                            <input type="number" id="tenure" name="tenure" placeholder="e.g. 2" required min="1">
+                            <select id="tenure_type" name="tenure_type">
+                                <option value="years">Years</option>
+                                <option value="months">Months</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="calculate-btn">Calculate EMI</button>
+                </form>
+            </div>
+
+            <div id="results" class="results-card hidden">
+                <h2>Your Result</h2>
+                <div class="result-grid">
+                    <div class="result-item">
+                        <span class="label">Monthly EMI</span>
+                        <span class="value" id="monthly-emi">₹0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">Total Interest</span>
+                        <span class="value" id="total-interest">₹0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">Total Payment</span>
+                        <span class="value" id="total-payment">₹0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="schedule-container" class="schedule-card hidden">
+                <h2>Amortization Schedule</h2>
+                <div class="table-wrapper">
+                    <table id="schedule-table">
+                        <thead>
+                            <tr>
+                                <th>Month</th>
+                                <th>Principal Paid</th>
+                                <th>Interest Paid</th>
+                                <th>Total Payment (EMI)</th>
+                                <th>Balance</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Rows will be populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
